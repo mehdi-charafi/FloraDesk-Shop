@@ -1,0 +1,59 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+abstract class Utilisateur {
+  # int id
+  # string name
+  # string email
+  + getId(): int
+  + getName(): string
+  + getEmail(): string
+  {abstract} + getMenu(): array
+}
+
+class Client extends Utilisateur {
+  - string city
+  - string phone
+  + getMenu(): array
+}
+
+class Gestionnaire extends Utilisateur {
+  + getMenu(): array
+}
+
+class Plante {
+  - int id
+  - string name
+  - float sellingPrice
+  - int stock
+}
+
+class Commande {
+  - int id
+  - string status
+  - int customerId
+}
+
+class PlanteRepository {
+  + findAll(?int categoryId, string search): array
+  + findById(int id): ?Plante
+}
+
+class UtilisateurRepository {
+  + findCustomerByEmail(string email): ?array
+  + findManagerByEmail(string email): ?array
+  + createCustomer(array data): int
+}
+
+class CommandeRepository {
+  + createOrder(int customerId, array items): int
+  + findByCustomer(int customerId): array
+  + deliverOrder(int orderId): bool
+}
+
+Client "1" --> "0..*" Commande
+PlanteRepository ..> Plante
+UtilisateurRepository ..> Utilisateur
+CommandeRepository ..> Commande
+@enduml
