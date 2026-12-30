@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Client
+actor Gestionnaire
+
+rectangle "FloraDesk Shop" {
+  usecase "Consulter le catalogue" as UC_Catalog
+  usecase "Filtrer / Rechercher" as UC_Filter
+  usecase "Créer un compte client" as UC_Register
+  usecase "Se connecter / Se déconnecter" as UC_Auth
+  usecase "Commander des plantes" as UC_Order
+  usecase "Vérifier le stock" as UC_StockCheck
+  usecase "Consulter ses commandes" as UC_MyOrders
+  usecase "Gérer le catalogue" as UC_ManageCatalog
+  usecase "Traiter les commandes" as UC_ProcessOrders
+  usecase "Livrer une commande\n(décrémenter le stock)" as UC_Deliver
+}
+
+Visiteur --> UC_Catalog
+Visiteur --> UC_Register
+UC_Filter .> UC_Catalog : <<extend>>
+
+Client --> UC_Catalog
+Client --> UC_Auth
+Client --> UC_Order
+Client --> UC_MyOrders
+UC_Order .> UC_StockCheck : <<include>>
+
+Gestionnaire --> UC_Auth
+Gestionnaire --> UC_ManageCatalog
+Gestionnaire --> UC_ProcessOrders
+Gestionnaire --> UC_Deliver
+@enduml
